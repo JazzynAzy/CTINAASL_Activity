@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import '../styles/SignIn.css';
 
 const SignIn = () => {
@@ -45,8 +46,8 @@ const SignIn = () => {
 
 
   return (
-    <section className="sign-in">
-      <h3>Sign In to your Account</h3>
+    <section className="sign-in-page">
+      <h3 className="sign-in-title">Sign In</h3>
 
       {message && (
         <div className={`feedback ${messageType}`} role="alert">
@@ -61,7 +62,7 @@ const SignIn = () => {
             id="email"
             className="form-control"
             type="email"
-            placeholder="Email"
+            placeholder="Enter your Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
@@ -73,16 +74,25 @@ const SignIn = () => {
             id="password"
             className="form-control"
             type="password"
-            placeholder="Password"
+            placeholder="Enter your Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
           />
         </div>
-        <button type="submit" className="form-control" disabled={loading}>
+        <button type="submit" disabled={loading}>
           {loading ? 'Signing in...' : 'Sign In'}
         </button>
       </form>
+
+        <p className="sign-up-link">
+          Don't have an account?
+        </p>
+        <br></br>
+
+       <Link className="sign-up-button" to="/signup">
+          Sign Up
+        </Link>
     </section>
   )
 }

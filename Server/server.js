@@ -19,15 +19,6 @@ app.listen(8000, (error) => {
   console.log("Server is running at port: ", 8000);
 });
 
-
-
-
-//sign-in functionality
-const valid_user = {
-  email: "jessiecamaem@gmail.com", //hardcoded for demonstration purposes
-  password: "admin1234",
-};
-
 app.get("/", (request, response) => {
   response.status(200).send("Hello world! \nIf you wanted a different response, maybe check the URL.");
 });

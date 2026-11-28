@@ -4,6 +4,7 @@ import '../styles/Contact.css'
 function Contact() {
   return (
     <>
+    
     <section id="contact" data-stellar-background-ratio="0.5">
           <div class="container">
                
@@ -11,8 +12,8 @@ function Contact() {
 
                     <div class="col-md-offset-1 col-md-10 col-sm-12">
                          <form id="contact-form" role="form" action="" method="post">
-                              <div class="section-title">
-                                   <h1>Say hello to us</h1>
+                              <div class="section-titleContact">
+                                   <h1>Contact Us</h1>
                               </div>
 
                               <div class="col-md-4 col-sm-4">

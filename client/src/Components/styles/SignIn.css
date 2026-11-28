@@ -1,13 +1,40 @@
-.sign-in {
+
+.sign-in-page {
   text-align: center;
+  background: url("../../assets/images/sunset-sky-by-kenrick-mills.jpg") center / cover no-repeat;
+  flex: 1;
+  min-height: 100vh;
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.sign-in-page::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  z-index: -1;
+  background: url("../../assets/images/sunset-sky-by-kenrick-mills.jpg") center / cover no-repeat;
+  filter: blur(5px);
+}
+
+.sign-in-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, #10101022, #101010);
 }
 
 .signIn-form {
+  box-sizing: border-box;
+  width: 100%;
   max-width: 500px;
   margin: 0 auto;
   border: 2px solid rgba(0, 0, 0, 0.053);
   padding: 40px;
   border-radius: 20px;
+  background: rgb(255, 255, 255);
 }
 
 .signIn-form .form-control {
@@ -30,28 +57,38 @@
 
 .signIn-form input {
   height: 50px;
+  
 }
 
 .signIn-form button {
-  background: var(--color-dark);
   border-radius: var(--radius);
   border: 0;
-  color: var(--color-white);
   cursor: pointer;
   margin-top: 20px;
   padding: 12px 30px;
+  background: rgb(0, 0, 0);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0);
 }
 
 .signIn-form button:hover {
-  background: var(--color-accent);
+  background: #1a6682;
+  border: 2px solid #299fca;
+  color: white;
+}
+
+.signIn-form button:active {
+  background: rgb(17, 68, 87);
+  border: 2px solid rgba(255, 255, 255, 0.77);
 }
 
 
-
 .feedback {
+  box-sizing: border-box;
+  max-width: 500px;
   padding: 12px;
   border-radius: var(--radius);
-  margin-bottom: 16px;
+  margin: 0 auto 16px;
   font-size: 14px;
   text-align: center;
 }
@@ -59,13 +96,13 @@
 .feedback.success {
   background: #d4edda;
   color: #155724;
-  border: 1px solid #c3e6cb;
+  border: 2px solid #00ff3c;
 }
 
 .feedback.error {
   background: #f8d7da;
   color: #721c24;
-  border: 1px solid #f5c6cb;
+  border: 2px solid #ff0019;
 }
 
 .signIn-form > div {
@@ -77,4 +114,41 @@
   margin-bottom: 6px;
   font-size: 14px;
   color: var(--color-dark);
+  text-align: left;
+}
+
+.sign-in-title {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: white;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.957);
+}
+
+.sign-up-link {
+  margin-top: 40px;
+  font-size: 14px;
+  color: white;
+}
+
+.sign-up-button {
+  background: var(--color-light);
+  border-radius: var(--radius);
+  border: 0;
+  color: var(--color-dark);
+  cursor: pointer;
+  margin-top: 2px;
+  padding: 12px 30px;
+  border: 2px solid var(--color-light);
+}
+
+.sign-up-button:hover {
+  background: #1a6682;
+  border: 2px solid #299fca;
+  color: white;
+}
+
+.sign-up-button:active {
+  background: rgb(17, 68, 87);
+  border: 2px solid rgba(255, 255, 255, 0.77);
 }

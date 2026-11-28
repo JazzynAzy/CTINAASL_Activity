@@ -1,6 +1,8 @@
 import React from 'react'
 import '../styles/Footer.css'
+import logo from "../../assets/images/icon-full.png"
 
+// Render the footer logo, attribution link and the repository
 function Footer() {
   return (
     <>
@@ -8,20 +10,21 @@ function Footer() {
           <div class="container">
                <div class="row">
 
-                    <div class="copyright-text col-md-12 col-sm-12">
-                         <div class="col-md-6 col-sm-6">
-                              <p>Copyright &copy; 2018 Company Name - Design:
-                				<a rel="nofollow" href="http://tooplate.com">Tooplate</a></p>
+                    <div className="col-md-6 col-sm-6 footer-content">
+                         <div className="footer-content-inner">
+                              <p className="smallText">THIS WEBSITE IS MADE BY</p>
+                              <p className="madeBy">Jessica Milan and Joshua Singson</p>
+                              <p className="smallText">FOR INFORMATION SECURITY AND ASSURANCE SUBJECT</p>
+                              <br></br>
+                              <p><a className="linky" rel="nofollow" href="http://tooplate.com">Templated design from Tooplate, modified for CTINASSL Activity 1</a></p>
+                              <p><a className="linky" rel="nofollow" href="https://github.com/JazzynAzy/CTINAASL_Activity">Link to Github Repository</a></p>
                          </div>
 
-                         <div class="col-md-6 col-sm-6">
-                              <ul class="social-icon">
-                                   <li><a href="#" class="fa fa-facebook-square" attr="facebook icon"></a></li>
-                                   <li><a href="#" class="fa fa-twitter"></a></li>
-                                   <li><a href="#" class="fa fa-instagram"></a></li>
-                              </ul>
+                         </div><div className="col-md-6 col-sm-6 footer-logo">
+                              <img src={logo} alt="Logo" />
                          </div>
-                    </div>
+
+
 
                </div>
           </div>

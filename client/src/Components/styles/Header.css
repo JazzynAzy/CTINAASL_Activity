@@ -1,9 +1,11 @@
 .custom-navbar {
   border: none;
   margin-bottom: 0;
-  padding: 25px 0;
+  padding: 15px 0;
   background-color: rgba(0, 0, 0, 0.711);
   z-index: 1000;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 .custom-navbar .navbar-brand {
@@ -13,12 +15,48 @@
   letter-spacing: -1px;
 }
 
+.custom-navbar .navbar-logo {
+  display: block;
+  width: 54px;
+  height: 54px;
+  box-sizing: border-box;
+  object-fit: contain;
+  padding: 0px;
+  margin: 3px 15px;
+  border-radius: 50%;
+  background-color: none;
+}
+
 .top-nav-collapse {
   background: var(--color-white);
 }
 
 .custom-navbar .navbar-nav {
-  margin-left: 0;
+  margin-right: 0;
+}
+
+@media (min-width: 768px) {
+  .custom-navbar > .container {
+    display: flex;
+    align-items: center;
+  }
+
+  .custom-navbar .navbar-header {
+    display: flex;
+    align-items: center;
+  }
+
+  .custom-navbar .navbar-collapse {
+    flex: 1;
+  }
+
+  .custom-navbar .navbar-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    float: none;
+    margin: 0;
+  }
 }
 
 .custom-navbar .nav li a {
@@ -61,7 +99,7 @@
   }
 
   .custom-navbar.top-nav-collapse {
-    background: var(--color-white);
+    background:  var(--color-dark);
     -webkit-box-shadow: 0 1px 30px rgba(0, 0, 0, 0.1);
     -moz-box-shadow: 0 1px 30px rgba(0, 0, 0, 0.1);
     box-shadow: 0 1px 30px rgba(0, 0, 0, 0.1);
@@ -69,11 +107,11 @@
   }
 
   .top-nav-collapse .navbar-brand {
-    color: var(--color-252525);
+    color:var(--color-white) ;
   }
 
   .top-nav-collapse .nav li a {
-    color: var(--color-575757);
+    color: var(--color-white);
   }
 
   .top-nav-collapse .nav .section-btn a {
@@ -83,7 +121,7 @@
 
 @media screen and (max-width: 767px) {
   .custom-navbar {
-    background: var(--color-white);
+    background: var(--color-dark);
     -webkit-box-shadow: 0 1px 30px rgba(0, 0, 0, 0.1);
     -moz-box-shadow: 0 1px 30px rgba(0, 0, 0, 0.1);
     box-shadow: 0 1px 30px rgba(0, 0, 0, 0.1);
@@ -98,12 +136,12 @@
 
   .custom-navbar .navbar-brand,
   .top-nav-collapse .navbar-brand {
-    color: var(--color-dark);
+    color:var(--color-white);
     font-weight: normal;
   }
 
   .custom-navbar .nav li a,
   .top-nav-collapse .nav li a {
-    color: var(--color-656565);
+    color: var(--color-white);
   }
 }

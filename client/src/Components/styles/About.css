@@ -1,6 +1,15 @@
-#about .col-md-4 {
+
+#about {
+  background: var(--color-light);
+}
+
+#about .team-column {
   margin: 0;
   padding: 0;
+}
+
+#about .section-title {
+  text-align: center;
 }
 
 .team-thumb {
@@ -42,6 +51,7 @@
 .team-info {
   position: relative;
   padding: 40px;
+  text-align: center;
 }
 
 .team-info h2 {
@@ -119,7 +129,11 @@
 }
 
 @media screen and (max-width: 767px) {
-  #about .col-md-4:nth-child(3n) .team-thumb {
+  #about .section-title {
+    text-align: left;
+  }
+
+  #about .team-column-reverse-mobile .team-thumb {
     display: flex;
     flex-direction: column-reverse;
   }

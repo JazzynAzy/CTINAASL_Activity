@@ -1,42 +1,86 @@
+/* Set the footer's base spacing, text color, and background. */
 footer {
-  padding-bottom: 80px;
-}
-
-.copyright-text p {
-  margin: 5px;
-}
-
-.social-icon {
-  position: relative;
-  padding: 0;
-  margin: 0;
-}
-
-.social-icon li {
-  display: inline-block;
-  list-style: none;
-}
-
-.social-icon li a {
-  border-radius: var(--radius);
-  color: var(--color-dark);
-  font-size: 15px;
-  width: 35px;
-  height: 35px;
-  line-height: 35px;
-  text-decoration: none;
-  text-align: center;
-  position: relative;
-  margin: 5px 5px 5px 0;
-}
-
-.social-icon li a:hover {
-  background: var(--overlay-end);
+  padding-bottom: 40px;
   color: var(--color-white);
+  background: rgb(16, 16, 16);
 }
 
-@media only screen and (max-width: 992px) {
-  footer {
-    padding-bottom: 40px;
+/* Keep the logo and text columns vertically aligned and allow them to wrap. */
+#footer .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Disable Bootstrap's clearfix elements inside the flex row. */
+#footer .row::before,
+#footer .row::after {
+  display: none;
+}
+
+/* Center the logo within its column. */
+#footer .footer-logo {
+  display: flex;
+  justify-content: center;
+}
+
+/* Limit the logo size while preserving its proportions. */
+#footer .footer-logo img {
+  max-width: 50%;
+  margin: 0;
+  height: auto;
+}
+
+/* Right-align footer text on wider screens. */
+#footer .footer-content {
+  margin-top: 20px;
+  text-align: left;
+}
+
+/* Center the text block in its column without changing its text alignment. */
+#footer .footer-content-inner {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Emphasize the names in the footer. */
+.madeBy {
+ font-size: 20px;
+ font-weight: bold;
+ margin: 0;
+ color: var(--color-light);
+}
+
+/* Style the smaller footer labels. */
+.smallText {
+  font-size: 12px;
+  margin-top: 20px;
+  font-weight: bold;
+  color: var(--color-light);
+}
+
+/* Style the links */
+.linky {
+  color: var(--color-656565);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+/* Stack and center the footer content on narrow screens. */
+@media screen and (max-width: 767px) {
+  #footer .footer-logo,
+  #footer .footer-content {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  #footer .footer-logo img {
+    display: block;
+    margin: 20px auto;
+  }
+
+  #footer .footer-content {
+    text-align: center;
   }
 }

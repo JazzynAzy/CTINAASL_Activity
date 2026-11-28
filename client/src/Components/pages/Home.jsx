@@ -1,5 +1,6 @@
 import React from "react";
 import "../styles/Home.css";
+import { Link } from 'react-router-dom';
 
 function Home() {
   return (
@@ -10,20 +11,16 @@ function Home() {
           <div class="row">
             <div class="col-md-offset-3 col-md-6 col-sm-12">
               <div class="home-info">
-                <h3>professional landing page</h3>
-                <h1>We help you manage your website successfully!</h1>
-                <form action="" method="get" class="online-form">
-                  <input
-                    type="email"
-                    name="email"
-                    class="form-control"
-                    placeholder="Enter your email"
-                    required=""
-                  />
-                  <button type="submit" class="form-control">
-                    Get started
-                  </button>
-                </form>
+                <h3>welcome to soft landing</h3>
+                <h1 class="home-welcome-text">We help towards your website's success.</h1>
+                  <div class="home-button">
+                    <Link className="start" to="/signup">
+                      Get started
+                    </Link>
+                     <Link className="sign-in" to="/signin">
+                       Sign In 
+                    </Link>
+                  </div>
               </div>
             </div>
           </div>

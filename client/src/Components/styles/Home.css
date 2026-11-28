@@ -1,6 +1,7 @@
 #home {
   background: url('../../assets/images/home-bg.jpg') no-repeat center center;
   background-size: cover;
+  background-attachment: fixed;
   vertical-align: middle;
   display: -webkit-box;
   display: -webkit-flex;
@@ -89,5 +90,94 @@
   .online-form button {
     position: relative;
     right: 0;
+  }
+}
+
+.home-button {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Home button styles for "Get started" and "Sign In" */
+/*forda same width ng buttons*/
+.start,
+.sign-in {
+  width: 150px;
+}
+
+/*get started*/
+.start {
+  background: #299fca;
+  padding: 10px 20px;
+  border-radius: 30px;
+  border: 2px solid var(--color-accent);
+  color: white;
+}
+
+.start:hover {
+  background: #1a6682;
+  border: 2px solid #299fca;
+  color: white;
+}
+
+.start:active {
+  background: rgb(17, 68, 87);
+  border: 2px solid rgba(255, 255, 255, 0.77);
+  color: white;
+}
+/*sign in*/
+.sign-in {
+  background: rgba(0, 0, 0, 0.387);
+  padding: 10px 20px;
+  color: white;
+  border-radius: 30px;
+  border: 2px solid rgba(255, 255, 255, 0);
+}
+
+.sign-in:hover {
+  background: rgba(0, 0, 0, 0.557);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.818);
+}
+
+.sign-in:active {
+  background: rgba(0, 0, 0, 0.311);
+  color: white;
+  border: 2px solid white;
+}
+
+/* Home text style*/
+.home-welcome-text {
+  font-size: 5rem;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+#home .overlay {
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+  animation: home-gradient-shift 16s ease-in-out infinite alternate;
+}
+
+@keyframes home-gradient-shift {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  #home {
+    background-attachment: scroll;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #home .overlay {
+    animation: none;
   }
 }

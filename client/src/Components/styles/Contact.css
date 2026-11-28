@@ -1,3 +1,17 @@
+#contact {
+  background: linear-gradient(to bottom, var(--color-dark), #101010);
+}
+
+.contactBg {
+  background: var(--color-dark);
+  padding: 60px;
+  height: 65vh;
+}
+
+.section-titleContact {
+  color: white;
+}
+
 #contact-form .col-md-12,
 #contact-form .col-md-4 {
   padding-left: 0;
@@ -6,14 +20,16 @@
 #contact-form .form-control {
   background: transparent;
   border: 0;
-  border-bottom: 3px solid var(--color-light);
+  border-bottom: 3px solid var(--color-656565);
   border-radius: 0;
   box-shadow: none;
   margin: 10px 0;
+  color: var(--color-white);
 }
 
 #contact-form .form-control:focus {
-  border-bottom-color: var(--color-dark);
+  border-bottom-color: var(--color-light);
+  color: white;
 }
 
 #contact-form input {
@@ -21,13 +37,20 @@
 }
 
 #contact-form input[type='submit'] {
-  background: var(--color-dark);
+  background: var(--color-light);
   border-radius: var(--radius);
-  border: 0;
-  color: var(--color-white);
+  border: 2px solid rgba(255, 255, 255, 0);
+  color: var(--color-dark);
 }
 
 #contact-form input[type='submit']:hover {
-  background: var(--color-accent);
+  background: #1a6682;
+  border: 2px solid #299fca;
+  color: var(--color-white);
+}
+
+#contact-form input[type='submit']:active {
+  background: rgb(17, 68, 87);
+  border: 2px solid white;
   color: var(--color-white);
 }
