@@ -30,3 +30,7 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Qodo
+qodo
+.qodo

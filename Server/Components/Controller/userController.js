@@ -1,6 +1,41 @@
 const User = require("../models/userModel");
 
 const userController = {
+  //sign-in functionality, moved from server.js
+  signInUser: async (request, response) => {
+    const { email, password } = request.body;
+
+    try {
+      if (!email || !password) {
+        return response.status(400).json({
+          success: false,
+          message: "Email and password are required.",
+        });
+      }
+
+      const user = await User.findOne({ email, password });
+
+      if (user) {
+        console.log(`[SIGN-IN] Successful log-in for  ${email}`); //server-side log
+        return response.status(200).json({
+          success: true,
+          message: "Sign-in successful. Welcome!",
+        });
+      }
+
+      return response.status(401).json({
+        success: false,
+        message: "Invalid email or password. Try Again.",
+      });
+    } catch (error) {
+      console.error("Error during sign-in:", error);
+      return response.status(500).json({
+        success: false,
+        message: "An error occurred while processing your request.",
+      });
+    }
+  },
+
   //get all users
   getAllUsers: async (request, response) => {
     try {
@@ -41,6 +76,7 @@ const userController = {
       response.status(201).json({
         message: "User created successfully",
         success: true,
+        email: user.email,
         user,
       });
     } catch (error) {

@@ -1,6 +1,6 @@
 import React from 'react'
-import teamImage1 from '../../assets/images/team-image1.jpg'
-import teamImage2 from '../../assets/images/team-image2.jpg'
+import singson from '../../assets/images/singson-image.jpg'
+import milan from '../../assets/images/milan-image.jpg'
 import '../styles/About.css'
 
 function About() {
@@ -18,7 +18,7 @@ function About() {
 
                     <div class="col-md-6 col-sm-6 team-column">
                          <div class="team-thumb">
-                              <img src={teamImage1} class="img-responsive" alt="Andrew Orange"/> 
+                              <img src={singson} class="img-responsive" alt="Andrew Orange"/> 
                               <div class="team-info team-thumb-up">
                                     <h2>Joshua Singson</h2>
                                     <small>Front-End Development</small>
@@ -34,7 +34,7 @@ function About() {
                                     <small>Back-End Development</small>
                                     <p>Develops JS functionality and Databases for the website backend</p>
                               </div>
-                              <img src={teamImage2} class="img-responsive" alt="Catherine Soft"/> 
+                              <img src={milan} class="img-responsive" alt="Catherine Soft"/> 
                          </div>
                     </div>           
                </div>
