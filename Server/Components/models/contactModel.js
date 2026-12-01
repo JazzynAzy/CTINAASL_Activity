@@ -16,7 +16,9 @@ const contactSchema = new mongoose.Schema(
       required: true,
     },
   },
-  { collection: "messages" },
+  {
+    timestamps: true
+  }
 );
 
 module.exports = mongoose.model("Contact", contactSchema);

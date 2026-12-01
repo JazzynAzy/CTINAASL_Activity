@@ -21,12 +21,12 @@ const userController = {
           success: true,
           message: "Sign-in successful. Welcome!",
         });
+      } else {
+        return response.status(403).json({
+          success: false,
+          message: "Invalid email or password. Try Again.",
+        });
       }
-
-      return response.status(401).json({
-        success: false,
-        message: "Invalid email or password. Try Again.",
-      });
     } catch (error) {
       console.error("Error during sign-in:", error);
       return response.status(500).json({

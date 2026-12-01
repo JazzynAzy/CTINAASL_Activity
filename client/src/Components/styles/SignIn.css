@@ -134,7 +134,6 @@
 .sign-up-button {
   background: var(--color-light);
   border-radius: var(--radius);
-  border: 0;
   color: var(--color-dark);
   cursor: pointer;
   margin-top: 2px;

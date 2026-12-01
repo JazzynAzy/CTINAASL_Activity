@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/SignIn.css';
+import API_ENDPOINT from '../config/config';
+import axios from 'axios';
 
 const SignIn = () => {
   const [email, setEmail] = useState('');
@@ -14,26 +16,26 @@ const SignIn = () => {
     setLoading(true);
     setMessage('');
 
-    try {
-      const response = await fetch('http://localhost:8000/api/users/login', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json',},
-        body: JSON.stringify({ email, password }),
+    try { //http:localhost:8000/api/users/login 
+      const result = await axios.post(`${API_ENDPOINT}/users/login`, {
+        email,
+        password
       });
 
-      const data = await response.json();
-
-      if (response.ok && data.success) {
+      if (result.data.success) {
         setMessageType('success');
-        setMessage(data.message || 'Sign-in successful. Welcome!');
+        setMessage(result.data.message || 'Sign-in successful. Welcome!');
+        alert(`Login successful for: \n\nEmail : ${email}\nPassword: ${password}`);
       } else {
         setMessageType('error');
-        setMessage(data.message || 'Invalid email or password. Try Again.');
+        setMessage(result.data.message || 'Invalid email or password. Try Again.');
+        alert(`Login failed for: \n\nEmail : ${email}\nPassword: ${password}\n\nReason: ${result.data.message || 'Invalid email or password. Try Again.'}`);
       }
 
     } catch (error) {
       setMessageType('error');
       setMessage('Unable to connect to the server. Please try again later.');
+      alert.apply(`Error during sign-in: ${error.message}`);
 
     } finally {
       setLoading(false);
@@ -64,7 +66,7 @@ const SignIn = () => {
             type="email"
             placeholder="Enter your Email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(event) => setEmail(event.target.value)}
             required
           />
         </div>
@@ -76,11 +78,11 @@ const SignIn = () => {
             type="password"
             placeholder="Enter your Password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(event) => setPassword(event.target.value)}
             required
           />
         </div>
-        <button type="submit" disabled={loading}>
+        <button type="submit" disabled={loading} onClick={(event) => handle_submit(event)}>
           {loading ? 'Signing in...' : 'Sign In'}
         </button>
       </form>
